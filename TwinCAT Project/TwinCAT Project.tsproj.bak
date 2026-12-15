@@ -1,0 +1,271 @@
+<?xml version="1.0"?>
+<TcSmProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4026.29">
+	<DataTypes>
+		<DataType>
+			<Name GUID="{030FFB8A-A6E9-8903-2886-016014F84E04}" Namespace="Tc2_SerialCom" AutoDeleteType="true">PcComInData</Name>
+			<Comment><![CDATA[ This data type is corresponding to the
+   PC COM-Port data structure used in
+   the TwinCAT SystemManager. 
+   (KL-6xxx emulation mode with 64 data bytes)
+]]></Comment>
+			<BitSize>528</BitSize>
+			<SubItem>
+				<Name>SerStatus</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000004}">WORD</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>D</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>0</LBound>
+					<Elements>64</Elements>
+				</ArrayInfo>
+				<BitSize>512</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+		</DataType>
+		<DataType>
+			<Name GUID="{675EF7AA-B859-9A65-9CAB-B83BD9AA10F1}" Namespace="Tc2_SerialCom" AutoDeleteType="true">PcComOutData</Name>
+			<Comment><![CDATA[ This data type is corresponding to the
+   PC COM-Port data structure used in
+   the TwinCAT SystemManager. 
+   (KL-6xxx emulation mode with 64 data bytes)
+]]></Comment>
+			<BitSize>528</BitSize>
+			<SubItem>
+				<Name>SerCtrl</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000004}">WORD</Type>
+				<BitSize>16</BitSize>
+				<BitOffs>0</BitOffs>
+			</SubItem>
+			<SubItem>
+				<Name>D</Name>
+				<Type GUID="{18071995-0000-0000-0000-000000000001}">BYTE</Type>
+				<ArrayInfo>
+					<LBound>0</LBound>
+					<Elements>64</Elements>
+				</ArrayInfo>
+				<BitSize>512</BitSize>
+				<BitOffs>16</BitOffs>
+			</SubItem>
+		</DataType>
+	</DataTypes>
+	<Project ProjectGUID="{84BAF2A0-1D96-43F8-A9A9-61FC770A6AA7}" TargetNetId="5.103.232.88.1.1" ShowHideConfigurations="#x6">
+		<System>
+			<Tasks>
+				<Task Id="3" Priority="20" CycleTime="100000" AmsPort="350" AdtTasks="true">
+					<Name>PlcTask</Name>
+				</Task>
+				<Task Id="4" Priority="1" CycleTime="100000" AmsPort="351" AdtTasks="true">
+					<Name>Task Fast</Name>
+				</Task>
+			</Tasks>
+		</System>
+		<Plc>
+			<Project GUID="{03736AC0-C0F0-4667-B0E9-44DC8EA3C278}" Name="PLC" PrjFilePath="PLC\PLC.plcproj" TmcFilePath="PLC\PLC.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
+				<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcHash="{63EADFC0-EADE-A79E-C397-CF5DE32C9825}" TmcPath="PLC\PLC.tmc">
+					<Name>PLC Instance</Name>
+					<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
+					<Vars VarGrpType="2" AreaNo="1">
+						<Name>Task_Fast Outputs</Name>
+						<Var>
+							<Name>GVL.stComOut</Name>
+							<Comment><![CDATA[ Ctrl   + Data1..Data64]]></Comment>
+							<Type GUID="{675EF7AA-B859-9A65-9CAB-B83BD9AA10F1}" Namespace="Tc2_SerialCom">PcComOutData</Type>
+						</Var>
+					</Vars>
+					<Vars VarGrpType="1">
+						<Name>Task_Fast Inputs</Name>
+						<Var>
+							<Name>GVL.stComIn</Name>
+							<Comment><![CDATA[ Status + Data1..Data64]]></Comment>
+							<Type GUID="{030FFB8A-A6E9-8903-2886-016014F84E04}" Namespace="Tc2_SerialCom">PcComInData</Type>
+						</Var>
+					</Vars>
+					<Contexts>
+						<Context>
+							<Id>0</Id>
+							<Name>Task_Fast</Name>
+							<ManualConfig>
+								<OTCID>#x02010040</OTCID>
+							</ManualConfig>
+							<Priority>1</Priority>
+							<CycleTime>10000000</CycleTime>
+						</Context>
+						<Context>
+							<Id>1</Id>
+							<Name>PlcTask</Name>
+							<ManualConfig>
+								<OTCID>#x02010030</OTCID>
+							</ManualConfig>
+							<Priority>20</Priority>
+							<CycleTime>10000000</CycleTime>
+						</Context>
+					</Contexts>
+					<TaskPouOids>
+						<TaskPouOid Prio="1" OTCID="#x08502001"/>
+						<TaskPouOid Prio="20" OTCID="#x08502002"/>
+					</TaskPouOids>
+				</Instance>
+			</Project>
+		</Plc>
+		<Io>
+			<Device Id="4" DevType="11" AmsPort="28676">
+				<Name>Device 4 (COM Port)</Name>
+				<AddressInfo>
+					<Ccat>
+						<Address>268435456</Address>
+						<Offset>196608</Offset>
+						<Size>512</Size>
+						<BaseAddr>0</BaseAddr>
+						<BusNo>65535</BusNo>
+						<SlotNo>0</SlotNo>
+					</Ccat>
+				</AddressInfo>
+				<Image Id="4" AddrType="1" ImageType="1">
+					<Name>Image</Name>
+				</Image>
+				<Serial Baud="9600" StopBit="1" RsType="2" UPSDisableSysShutdown="true" WaitTimeToShutdown="60" DataSize="64" BufSize="4096" DataBit="8" FifoSize="16" Timeout="300"/>
+			</Device>
+		</Io>
+	</Project>
+	<Mappings>
+		<MappingInfo Identifier="{00000000-2001-0850-0020-500840000403}" Id="#x02030010"/>
+		<OwnerA Name="TIPC^PLC^PLC Instance">
+			<OwnerB Name="TIID^Device 4 (COM Port)">
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data1"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data10" Size="8" OffsA="72"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data11" Size="8" OffsA="80"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data12" Size="8" OffsA="88"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data13" Size="8" OffsA="96"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data14" Size="8" OffsA="104"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data15" Size="8" OffsA="112"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data16" Size="8" OffsA="120"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data17" Size="8" OffsA="128"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data18" Size="8" OffsA="136"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data19" Size="8" OffsA="144"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data2" Size="8" OffsA="8"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data20" Size="8" OffsA="152"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data21" Size="8" OffsA="160"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data22" Size="8" OffsA="168"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data23" Size="8" OffsA="176"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data24" Size="8" OffsA="184"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data25" Size="8" OffsA="192"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data26" Size="8" OffsA="200"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data27" Size="8" OffsA="208"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data28" Size="8" OffsA="216"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data29" Size="8" OffsA="224"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data3" Size="8" OffsA="16"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data30" Size="8" OffsA="232"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data31" Size="8" OffsA="240"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data32" Size="8" OffsA="248"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data33" Size="8" OffsA="256"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data34" Size="8" OffsA="264"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data35" Size="8" OffsA="272"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data36" Size="8" OffsA="280"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data37" Size="8" OffsA="288"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data38" Size="8" OffsA="296"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data39" Size="8" OffsA="304"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data4" Size="8" OffsA="24"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data40" Size="8" OffsA="312"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data41" Size="8" OffsA="320"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data42" Size="8" OffsA="328"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data43" Size="8" OffsA="336"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data44" Size="8" OffsA="344"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data45" Size="8" OffsA="352"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data46" Size="8" OffsA="360"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data47" Size="8" OffsA="368"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data48" Size="8" OffsA="376"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data49" Size="8" OffsA="384"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data5" Size="8" OffsA="32"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data50" Size="8" OffsA="392"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data51" Size="8" OffsA="400"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data52" Size="8" OffsA="408"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data53" Size="8" OffsA="416"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data54" Size="8" OffsA="424"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data55" Size="8" OffsA="432"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data56" Size="8" OffsA="440"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data57" Size="8" OffsA="448"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data58" Size="8" OffsA="456"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data59" Size="8" OffsA="464"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data6" Size="8" OffsA="40"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data60" Size="8" OffsA="472"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data61" Size="8" OffsA="480"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data62" Size="8" OffsA="488"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data63" Size="8" OffsA="496"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data64" Size="8" OffsA="504"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data7" Size="8" OffsA="48"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data8" Size="8" OffsA="56"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^D" VarB="Inputs^Data9" Size="8" OffsA="64"/>
+				<Link VarA="Task_Fast Inputs^GVL.stComIn^SerStatus" VarB="Inputs^Status"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data1"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data10" Size="8" OffsA="72"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data11" Size="8" OffsA="80"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data12" Size="8" OffsA="88"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data13" Size="8" OffsA="96"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data14" Size="8" OffsA="104"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data15" Size="8" OffsA="112"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data16" Size="8" OffsA="120"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data17" Size="8" OffsA="128"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data18" Size="8" OffsA="136"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data19" Size="8" OffsA="144"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data2" Size="8" OffsA="8"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data20" Size="8" OffsA="152"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data21" Size="8" OffsA="160"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data22" Size="8" OffsA="168"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data23" Size="8" OffsA="176"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data24" Size="8" OffsA="184"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data25" Size="8" OffsA="192"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data26" Size="8" OffsA="200"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data27" Size="8" OffsA="208"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data28" Size="8" OffsA="216"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data29" Size="8" OffsA="224"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data3" Size="8" OffsA="16"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data30" Size="8" OffsA="232"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data31" Size="8" OffsA="240"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data32" Size="8" OffsA="248"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data33" Size="8" OffsA="256"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data34" Size="8" OffsA="264"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data35" Size="8" OffsA="272"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data36" Size="8" OffsA="280"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data37" Size="8" OffsA="288"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data38" Size="8" OffsA="296"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data39" Size="8" OffsA="304"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data4" Size="8" OffsA="24"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data40" Size="8" OffsA="312"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data41" Size="8" OffsA="320"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data42" Size="8" OffsA="328"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data43" Size="8" OffsA="336"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data44" Size="8" OffsA="344"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data45" Size="8" OffsA="352"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data46" Size="8" OffsA="360"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data47" Size="8" OffsA="368"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data48" Size="8" OffsA="376"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data49" Size="8" OffsA="384"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data5" Size="8" OffsA="32"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data50" Size="8" OffsA="392"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data51" Size="8" OffsA="400"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data52" Size="8" OffsA="408"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data53" Size="8" OffsA="416"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data54" Size="8" OffsA="424"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data55" Size="8" OffsA="432"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data56" Size="8" OffsA="440"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data57" Size="8" OffsA="448"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data58" Size="8" OffsA="456"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data59" Size="8" OffsA="464"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data6" Size="8" OffsA="40"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data60" Size="8" OffsA="472"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data61" Size="8" OffsA="480"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data62" Size="8" OffsA="488"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data63" Size="8" OffsA="496"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data64" Size="8" OffsA="504"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data7" Size="8" OffsA="48"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data8" Size="8" OffsA="56"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^D" VarB="Outputs^Data9" Size="8" OffsA="64"/>
+				<Link VarA="Task_Fast Outputs^GVL.stComOut^SerCtrl" VarB="Outputs^Ctrl"/>
+			</OwnerB>
+		</OwnerA>
+	</Mappings>
+</TcSmProject>

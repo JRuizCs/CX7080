@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <GVL Name="GVL" Id="{90f0e747-e1b0-4964-a644-671ed21e0f14}">
+    <Declaration><![CDATA[VAR_GLOBAL
+	stComIn  AT %I* : PcComInData;    // Status + Data1..Data64
+    stComOut AT %Q* : PcComOutData;   // Ctrl   + Data1..Data64
+    TxBuffer        : ComBuffer;
+    RxBuffer        : ComBuffer;
+END_VAR]]></Declaration>
+  </GVL>
+</TcPlcObject>

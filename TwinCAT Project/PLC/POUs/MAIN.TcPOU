@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="MAIN" Id="{16ee072a-dd34-47e4-ba6d-5bc04cb6b9a2}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+VAR
+    fbSend     : SendString;
+    tSend      : TON;
+    bPending   : BOOL;
+    sTx        : STRING(80);
+    nCounter   : UDINT;
+    nQueued    : UDINT;
+    eSendError : ComError_t;
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[tSend(IN := NOT tSend.Q AND NOT bPending, PT := T#500MS);
+
+IF tSend.Q AND NOT bPending THEN
+    nCounter := nCounter + 1;
+    sTx := CONCAT(CONCAT('C=', UDINT_TO_STRING(nCounter)), '$R');
+    bPending := TRUE;
+END_IF
+
+IF bPending THEN
+    fbSend(SendString := sTx, TxBuffer := GVL.TxBuffer);
+    eSendError := fbSend.Error;
+
+    IF eSendError <> COMERROR_NOERROR THEN
+        bPending := FALSE;
+    ELSIF NOT fbSend.Busy THEN
+        nQueued := nQueued + 1;
+        bPending := FALSE;
+    END_IF
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

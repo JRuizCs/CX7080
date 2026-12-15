@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1">
+  <POU Name="P_Com" Id="{accfc45f-3200-488c-b706-4786d9abab45}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM P_Com
+VAR
+	fbLine   : SerialLineControl;
+    bError   : BOOL;
+    eErrorID : ComError_t;
+END_VAR]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[fbLine(
+    Mode      := SERIALLINEMODE_PC_COM_PORT,
+    pComIn    := ADR(stComIn),
+    pComOut   := ADR(stComOut),
+    SizeComIn := SIZEOF(stComIn),
+    TxBuffer  := TxBuffer,
+    RxBuffer  := RxBuffer,
+    Error     => bError,
+    ErrorID   => eErrorID);]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>
