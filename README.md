@@ -3,7 +3,7 @@
 This project verifies that a **Beckhoff CX7080 can transmit a counter over RS-485**. 
 - CX7080 → USB–RS485 adapter → Windows PC.
 
-<img width="1600" height="960" alt="mcp_generated_1797340420288_0" src="https://github.com/user-attachments/assets/e23d2774-e656-4e91-b0b9-a1c422fc0ff8" />
+<img width="1600" height="960" alt="mcp_generated_1797340420288_0" src="https://github.com/user-attachments/assets/ce315424-72a3-4edc-b0ba-880c4a7e7d11" />
 
 ## Hardware and wiring
 
