@@ -3,6 +3,7 @@
 This project verifies that a **Beckhoff CX7080 can transmit a counter over RS-485**. 
 - CX7080 → USB–RS485 adapter → Windows PC.
 
+<img width="1600" height="960" alt="mcp_generated_1797340420288_0" src="https://github.com/user-attachments/assets/e23d2774-e656-4e91-b0b9-a1c422fc0ff8" />
 
 ## Hardware and wiring
 
@@ -28,6 +29,8 @@ With the equipment powered off, connect the two signal wires as follows:
    ```
 
    If `SendString.Busy` is `TRUE`, call it again in the next cycle with the same string. A successful call confirms that the local buffer accepted the frame. The Python output confirms that the frame reached the PC.
+
+<img width="1101" height="596" alt="image" src="https://github.com/user-attachments/assets/2639310d-f282-470f-8595-49a59829d332" />
 
 ## Run the receiver on Windows
 
